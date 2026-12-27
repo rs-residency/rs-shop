@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Shop admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<section id="loginView" class="login" hidden>
+  <form id="loginForm" class="login-card">
+    <h1>Shop admin</h1>
+    <p class="muted">Sign in to manage orders, products and stock.</p>
+    <div class="field"><label for="lEmail">Email</label><input id="lEmail" type="email" autocomplete="username" required></div>
+    <div class="field"><label for="lPass">Password</label><input id="lPass" type="password" autocomplete="current-password" required></div>
+    <p class="err" id="lErr" hidden></p>
+    <button class="btn primary wide" type="submit">Sign in</button>
+  </form>
+</section>
+
+<div id="appView" hidden>
+  <header class="top">
+    <div class="wrap top-in">
+      <h1 id="adminName">Shop admin</h1>
+      <div class="top-actions">
+        <a class="btn" href="/" target="_blank" rel="noopener">View shop</a>
+        <button class="btn" id="logout">Sign out</button>
+      </div>
+    </div>
+    <div class="wrap tabs" role="tablist">
+      <button class="tab" role="tab" data-tab="orders" aria-selected="true">Orders <span class="badge" id="toDeliver" hidden>0</span></button>
+      <button class="tab" role="tab" data-tab="products" aria-selected="false">Products</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="tabOrders">
+      <div class="tiles" id="tiles"></div>
+      <div class="bar-row">
+        <select id="orderFilter" aria-label="Filter orders">
+          <option value="paid">To deliver</option>
+          <option value="delivered">Delivered</option>
+          <option value="pending">Unpaid / abandoned</option>
+          <option value="all">All</option>
+        </select>
+        <button class="btn" id="refresh">Refresh</button>
+      </div>
+      <div id="orderList"></div>
+    </section>
+
+    <section id="tabProducts" hidden>
+      <div class="bar-row">
+        <input id="pSearch" type="search" placeholder="Search products" aria-label="Search products">
+        <button class="btn primary" id="addProduct">Add product</button>
+      </div>
+      <div id="productList"></div>
+    </section>
+  </main>
+</div>
+
+<div class="modal-bg" id="modalBg">
+  <form class="modal" id="pForm" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="modal-head"><h2 id="mTitle">Add product</h2><button type="button" class="x" id="mClose" aria-label="Close">&times;</button></div>
+
+    <div class="photo-pick">
+      <div class="preview" id="preview"><span>No photo</span></div>
+      <div>
+        <label class="btn" for="pFile">Choose photo</label>
+        <input id="pFile" type="file" accept="image/*" hidden>
+        <p class="muted small">A square photo on a plain background looks best. It is resized automatically.</p>
+      </div>
+    </div>
+
+    <div class="field"><label for="pName">Name</label><input id="pName" required maxlength="80"></div>
+    <div class="field"><label for="pDesc">Description</label><textarea id="pDesc" rows="2" maxlength="200"></textarea></div>
+    <div class="two">
+      <div class="field"><label for="pCat">Category</label><input id="pCat" list="catList" required maxlength="40"><datalist id="catList"></datalist></div>
+      <div class="field"><label for="pPrice">Price (₹)</label><input id="pPrice" type="number" min="0" step="1" inputmode="numeric" required></div>
+    </div>
+    <div class="two">
+      <div class="field"><label for="pStock">Quantity in stock</label><input id="pStock" type="number" min="0" step="1" inputmode="numeric" required></div>
+      <div class="field"><label for="pSort">Show order (small = first)</label><input id="pSort" type="number" step="1" inputmode="numeric"></div>
+    </div>
+    <label class="check"><input id="pActive" type="checkbox" checked> Show in shop</label>
+    <p class="err" id="pErr" hidden></p>
+    <div class="modal-actions">
+      <button type="button" class="btn danger" id="pDelete" hidden>Delete</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn" id="pCancel">Cancel</button>
+      <button type="submit" class="btn primary" id="pSave">Save</button>
+    </div>
+  </form>
+</div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
