@@ -1,6 +1,0 @@
-name = "shop-daily-summary"
-main = "index.js"
-compatibility_date = "2024-11-01"
-
-[triggers]
-crons = ["5 * * * *"]   # every hour at minute 5
